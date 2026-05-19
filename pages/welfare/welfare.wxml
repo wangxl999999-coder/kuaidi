@@ -3,7 +3,7 @@
     <view class="points-section">
       <view class="points-title">我的积分</view>
       <view class="points-value">{{points}}</view>
-      <view class="points-desc">连续签到{{signInDays.filter(d => d.signed).length}}天</view>
+      <view class="points-desc">连续签到{{signedDays}}天</view>
     </view>
     <image class="gift-icon" src="/images/icons/gift.png"></image>
   </view>

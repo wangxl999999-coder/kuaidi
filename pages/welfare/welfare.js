@@ -5,6 +5,7 @@ Page({
   data: {
     points: 128,
     todaySigned: false,
+    signedDays: 3,
     signInDays: signInDays,
     videoCounts: {
       short: 0,
@@ -38,6 +39,7 @@ Page({
     this.setData({
       points,
       todaySigned,
+      signedDays,
       videoCounts,
       signInDays
     })
@@ -61,6 +63,7 @@ Page({
       this.setData({
         points: newPoints,
         todaySigned: true,
+        signedDays: signedDays + 1,
         signInDays: newSignInDays
       })
 
