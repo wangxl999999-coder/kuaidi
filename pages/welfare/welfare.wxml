@@ -1,0 +1,105 @@
+<view class="container">
+  <view class="header-card">
+    <view class="points-section">
+      <view class="points-title">我的积分</view>
+      <view class="points-value">{{points}}</view>
+      <view class="points-desc">连续签到{{signInDays.filter(d => d.signed).length}}天</view>
+    </view>
+    <image class="gift-icon" src="/images/icons/gift.png"></image>
+  </view>
+
+  <view class="card signin-card">
+    <view class="card-header">
+      <text class="card-title">每日签到</text>
+      <text class="card-subtitle">签到领积分，兑换优惠券</text>
+    </view>
+    <view class="signin-week">
+      <view wx:for="{{signInDays}}" wx:key="day" class="signin-day {{item.signed ? 'signed' : ''}} {{day === item.day ? 'today' : ''}}">
+        <view class="day-num">第{{item.day}}天</view>
+        <view class="day-reward">+{{item.reward}}</view>
+        <view class="day-check" wx:if="{{item.signed}}">✓</view>
+      </view>
+    </view>
+    <button 
+      class="signin-btn {{todaySigned ? 'signed' : ''}}" 
+      bindtap="handleSignIn"
+      disabled="{{todaySigned}}"
+    >
+      {{todaySigned ? '今日已签到' : '立即签到'}}
+    </button>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">激励视频</text>
+      <text class="card-subtitle">观看视频得积分和优惠券</text>
+    </view>
+    <view class="video-list">
+      <view class="video-item" bindtap="watchVideo" data-type="5">
+        <view class="video-icon">📺</view>
+        <view class="video-info">
+          <view class="video-title">观看短视频</view>
+          <view class="video-reward">+5积分</view>
+        </view>
+        <view class="video-count">{{videoCounts.short}}/3</view>
+      </view>
+      <view class="video-item" bindtap="watchVideo" data-type="15">
+        <view class="video-icon">🎬</view>
+        <view class="video-info">
+          <view class="video-title">观看长视频</view>
+          <view class="video-reward">+15积分 + 3元券</view>
+        </view>
+        <view class="video-count">{{videoCounts.long}}/1</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">积分兑换</text>
+      <text class="card-subtitle">积分当钱花</text>
+    </view>
+    <view class="coupon-list">
+      <view wx:for="{{exchangeCoupons}}" wx:key="id" class="coupon-item" bindtap="exchangeCoupon" data-id="{{item.id}}">
+        <view class="coupon-left">
+          <view class="coupon-value">¥{{item.value}}</view>
+          <view class="coupon-condition">满{{item.minAmount}}可用</view>
+        </view>
+        <view class="coupon-right">
+          <view class="coupon-points">{{item.points}}积分</view>
+          <button class="exchange-btn {{points >= item.points ? '' : 'disabled'}}">
+            {{points >= item.points ? '立即兑换' : '积分不足'}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">更多福利</text>
+    </view>
+    <view class="welfare-grid">
+      <view class="grid-item" bindtap="goToShare">
+        <view class="grid-icon">🎁</view>
+        <view class="grid-text">邀请好友</view>
+        <view class="grid-desc">得10元优惠券</view>
+      </view>
+      <view class="grid-item" bindtap="goToNewUser">
+        <view class="grid-icon">🎉</view>
+        <view class="grid-text">新人专享</view>
+        <view class="grid-desc">首单立减5元</view>
+      </view>
+      <view class="grid-item" bindtap="goToDailyTask">
+        <view class="grid-icon">📋</view>
+        <view class="grid-text">每日任务</view>
+        <view class="grid-desc">完成得奖励</view>
+      </view>
+      <view class="grid-item" bindtap="goToVip">
+        <view class="grid-icon">👑</view>
+        <view class="grid-text">会员中心</view>
+        <view class="grid-desc">享专属折扣</view>
+      </view>
+    </view>
+  </view>
+</view>

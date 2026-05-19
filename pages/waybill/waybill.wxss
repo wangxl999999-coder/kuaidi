@@ -1,0 +1,288 @@
+.container {
+  padding-bottom: 40rpx;
+}
+
+.search-card {
+  margin-bottom: 30rpx;
+}
+
+.search-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.search-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 16rpx 24rpx;
+  margin-right: 20rpx;
+}
+
+.search-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.clear-btn {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  text-align: center;
+  background: #ddd;
+  border-radius: 50%;
+  font-size: 32rpx;
+  color: #fff;
+}
+
+.scan-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scan-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 4rpx;
+}
+
+.scan-text {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.search-btn {
+  height: 80rpx;
+  line-height: 80rpx;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 100%);
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  border: none;
+}
+
+.waybill-result {
+  margin-bottom: 30rpx;
+}
+
+.waybill-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.courier-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.waybill-no {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.waybill-status {
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+}
+
+.waybill-status.delivered {
+  background: #E8F8F0;
+  color: #07C160;
+}
+
+.waybill-status.shipping {
+  background: #FFF5F0;
+  color: #FF6B35;
+}
+
+.waybill-status.pending {
+  background: #F5F5F5;
+  color: #999;
+}
+
+.waybill-divider {
+  height: 1rpx;
+  background: #f0f0f0;
+  margin: 24rpx 0;
+}
+
+.waybill-timeline {
+  padding-left: 10rpx;
+}
+
+.timeline-item {
+  display: flex;
+  position: relative;
+  padding-bottom: 30rpx;
+}
+
+.timeline-item.last {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #ddd;
+  margin-right: 20rpx;
+  margin-top: 6rpx;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.timeline-item.first .timeline-dot {
+  background: #FF6B35;
+  width: 20rpx;
+  height: 20rpx;
+  margin-top: 4rpx;
+}
+
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  top: 20rpx;
+  left: 7rpx;
+  width: 2rpx;
+  height: calc(100% + 10rpx);
+  background: #eee;
+}
+
+.timeline-item.first .timeline-dot::after {
+  left: 9rpx;
+}
+
+.timeline-item:last-child .timeline-dot::after {
+  display: none;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-status {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 6rpx;
+}
+
+.timeline-item.first .timeline-status {
+  color: #FF6B35;
+}
+
+.timeline-desc {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 4rpx;
+}
+
+.timeline-location {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+
+.timeline-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.history-section {
+  padding: 0 20rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.clear-history {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.history-left {
+  flex: 1;
+}
+
+.history-no {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.history-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.history-right {
+  display: flex;
+  align-items: center;
+}
+
+.history-status {
+  font-size: 24rpx;
+  color: #FF6B35;
+  margin-right: 12rpx;
+}
+
+.history-arrow {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}

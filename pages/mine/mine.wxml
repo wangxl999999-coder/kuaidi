@@ -1,0 +1,117 @@
+<view class="container">
+  <view class="header">
+    <view class="user-section">
+      <image wx:if="{{userInfo && userInfo.avatarUrl}}" class="avatar" src="{{userInfo.avatarUrl}}"></image>
+      <view wx:else class="avatar-placeholder" bindtap="handleLogin">
+        <text class="avatar-icon">👤</text>
+      </view>
+      <view class="user-info">
+        <text wx:if="{{userInfo}}" class="nickname">{{userInfo.nickName}}</text>
+        <text wx:else class="login-tip" bindtap="handleLogin">点击登录</text>
+        <view wx:if="{{userInfo}}" class="user-level">
+          <text class="level-badge">普通用户</text>
+        </view>
+      </view>
+      <view wx:if="{{userInfo}}" class="setting-btn" bindtap="goToSetting">
+        <image class="setting-icon" src="/images/icons/setting.png"></image>
+      </view>
+    </view>
+    
+    <view class="stats-row">
+      <view class="stat-item">
+        <view class="stat-value">{{points}}</view>
+        <view class="stat-label">积分</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{couponCount}}</view>
+        <view class="stat-label">优惠券</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{orderCount}}</view>
+        <view class="stat-label">订单</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="order-section card">
+    <view class="section-header" bindtap="goToOrderList">
+      <text class="section-title">我的订单</text>
+      <view class="section-more">
+        <text class="more-text">全部订单</text>
+        <image class="more-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+    </view>
+    <view class="order-tabs">
+      <view class="order-tab" bindtap="goToOrderList" data-status="pending">
+        <view class="tab-icon">📦</view>
+        <view class="tab-text">待取件</view>
+      </view>
+      <view class="order-tab" bindtap="goToOrderList" data-status="shipping">
+        <view class="tab-icon">🚚</view>
+        <view class="tab-text">运输中</view>
+      </view>
+      <view class="order-tab" bindtap="goToOrderList" data-status="delivered">
+        <view class="tab-icon">✅</view>
+        <view class="tab-text">已完成</view>
+      </view>
+      <view class="order-tab" bindtap="goToOrderList" data-status="cancelled">
+        <view class="tab-icon">❌</view>
+        <view class="tab-text">已取消</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-group card">
+      <view class="menu-item" bindtap="goToCoupon">
+        <view class="menu-icon">🎫</view>
+        <text class="menu-text">优惠券</text>
+        <view class="menu-badge">{{couponCount}}</view>
+        <image class="menu-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="goToAddress">
+        <view class="menu-icon">📍</view>
+        <text class="menu-text">地址管理</text>
+        <image class="menu-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+    </view>
+
+    <view class="menu-group card">
+      <view class="menu-item" bindtap="goToShare">
+        <view class="menu-icon">🎁</view>
+        <text class="menu-text">邀请好友</text>
+        <view class="menu-badge">得10元券</view>
+        <image class="menu-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="contactService">
+        <view class="menu-icon">💬</view>
+        <text class="menu-text">在线客服</text>
+        <image class="menu-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="callService">
+        <view class="menu-icon">📞</view>
+        <text class="menu-text">电话客服</text>
+        <image class="menu-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+    </view>
+
+    <view class="menu-group card">
+      <view class="menu-item" bindtap="goToHelp">
+        <view class="menu-icon">❓</view>
+        <text class="menu-text">帮助中心</text>
+        <image class="menu-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="goToAbout">
+        <view class="menu-icon">ℹ️</view>
+        <text class="menu-text">关于我们</text>
+        <image class="menu-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+    </view>
+
+    <button wx:if="{{userInfo}}" class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

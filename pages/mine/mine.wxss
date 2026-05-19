@@ -1,0 +1,212 @@
+.container {
+  padding-bottom: 40rpx;
+  background: #f5f5f5;
+}
+
+.header {
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 100%);
+  padding: 60rpx 30rpx 40rpx;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-icon {
+  font-size: 60rpx;
+}
+
+.user-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 500;
+  color: #fff;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.login-tip {
+  font-size: 32rpx;
+  color: #fff;
+  display: block;
+}
+
+.user-level {
+  display: inline-block;
+}
+
+.level-badge {
+  font-size: 22rpx;
+  color: #FF6B35;
+  background: #fff;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.setting-btn {
+  padding: 10rpx;
+}
+
+.setting-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.stats-row {
+  display: flex;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16rpx;
+  padding: 30rpx 0;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.order-section {
+  margin-top: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.section-more {
+  display: flex;
+  align-items: center;
+}
+
+.more-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.more-arrow {
+  width: 24rpx;
+  height: 24rpx;
+  margin-left: 8rpx;
+}
+
+.order-tabs {
+  display: flex;
+}
+
+.order-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tab-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.tab-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.menu-section {
+  padding: 0 20rpx;
+}
+
+.menu-group {
+  margin-bottom: 20rpx;
+  padding: 0;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.menu-badge {
+  font-size: 22rpx;
+  color: #FF6B35;
+  background: #FFF5F0;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  margin-right: 12rpx;
+}
+
+.menu-arrow {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.menu-divider {
+  height: 1rpx;
+  background: #f5f5f5;
+  margin: 0 30rpx;
+}
+
+.logout-btn {
+  margin-top: 40rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: #fff;
+  color: #FF6B35;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  border: 2rpx solid #FF6B35;
+}

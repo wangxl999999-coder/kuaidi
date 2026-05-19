@@ -1,0 +1,159 @@
+<view class="container">
+  <view class="address-card card">
+    <view class="address-item sender" bindtap="chooseAddress" data-type="from">
+      <view class="address-icon sender-icon">寄</view>
+      <view class="address-info">
+        <view wx:if="{{formData.from.name}}" class="address-info-row">
+          <text class="name">{{formData.from.name}}</text>
+          <text class="phone">{{formData.from.phone}}</text>
+        </view>
+        <view wx:if="{{formData.from.name}}" class="address-detail">{{formData.from.address}}</view>
+        <view wx:else class="address-placeholder">请选择寄件地址</view>
+      </view>
+      <image class="arrow-right" src="/images/icons/arrow-right.png"></image>
+    </view>
+    <view class="address-divider"></view>
+    <view class="address-item receiver" bindtap="chooseAddress" data-type="to">
+      <view class="address-icon receiver-icon">收</view>
+      <view class="address-info">
+        <view wx:if="{{formData.to.name}}" class="address-info-row">
+          <text class="name">{{formData.to.name}}</text>
+          <text class="phone">{{formData.to.phone}}</text>
+        </view>
+        <view wx:if="{{formData.to.name}}" class="address-detail">{{formData.to.address}}</view>
+        <view wx:else class="address-placeholder">请选择收件地址</view>
+      </view>
+      <image class="arrow-right" src="/images/icons/arrow-right.png"></image>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">选择物流</view>
+    <scroll-view class="courier-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="courier-list">
+        <view 
+          wx:for="{{couriers}}" 
+          wx:key="id" 
+          class="courier-item {{formData.courierId === item.id ? 'active' : ''}}"
+          bindtap="selectCourier"
+          data-id="{{item.id}}"
+        >
+          <view class="courier-logo">{{item.logo}}</view>
+          <view class="courier-name">{{item.name}}</view>
+          <view class="courier-desc">{{item.desc}}</view>
+          <view class="courier-price">¥{{item.price}}起</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">货物信息</view>
+    <view class="form-row">
+      <view class="form-label">物品类型</view>
+      <picker bindchange="onGoodsTypeChange" value="{{goodsTypeIndex}}" range="{{goodsTypes}}" range-key="name">
+        <view class="form-picker">
+          <text class="{{formData.goodsType ? '' : 'placeholder'}}">{{formData.goodsType || '请选择物品类型'}}</text>
+          <image class="picker-arrow" src="/images/icons/arrow-down.png"></image>
+        </view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <view class="form-label">物品重量</view>
+      <view class="weight-input-wrapper">
+        <input 
+          class="weight-input" 
+          type="digit" 
+          placeholder="0.00" 
+          value="{{formData.weight}}"
+          bindinput="onWeightInput"
+        />
+        <text class="weight-unit">kg</text>
+      </view>
+    </view>
+    <view class="form-row">
+      <view class="form-label">物品备注</view>
+      <input 
+        class="form-input" 
+        placeholder="选填，如：易碎物品" 
+        value="{{formData.remark}}"
+        bindinput="onRemarkInput"
+      />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">预约取件</view>
+    <picker mode="date" value="{{formData.appointDate}}" bindchange="onDateChange">
+      <view class="form-row">
+        <view class="form-label">取件日期</view>
+        <view class="form-picker">
+          <text class="{{formData.appointDate ? '' : 'placeholder'}}">{{formData.appointDate || '请选择日期'}}</text>
+          <image class="picker-arrow" src="/images/icons/arrow-down.png"></image>
+        </view>
+      </view>
+    </picker>
+    <picker mode="time" value="{{formData.appointTime}}" bindchange="onTimeChange">
+      <view class="form-row">
+        <view class="form-label">取件时间</view>
+        <view class="form-picker">
+          <text class="{{formData.appointTime ? '' : 'placeholder'}}">{{formData.appointTime || '请选择时间'}}</text>
+          <image class="picker-arrow" src="/images/icons/arrow-down.png"></image>
+        </view>
+      </view>
+    </picker>
+  </view>
+
+  <view class="card" bindtap="selectCoupon">
+    <view class="section-row">
+      <view class="section-title">优惠券</view>
+      <view class="coupon-value">
+        <text wx:if="{{selectedCoupon}}" class="text-primary">-¥{{selectedCoupon.value}}</text>
+        <text wx:else class="text-gray">{{availableCoupons.length}}张可用</text>
+        <image class="picker-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">支付方式</view>
+    <view class="payment-list">
+      <view 
+        wx:for="{{paymentMethods}}" 
+        wx:key="id"
+        class="payment-item {{formData.paymentMethod === item.id ? 'active' : ''}}"
+        bindtap="selectPayment"
+        data-id="{{item.id}}"
+      >
+        <view class="payment-icon">{{item.icon}}</view>
+        <view class="payment-name">{{item.name}}</view>
+        <view class="payment-check {{formData.paymentMethod === item.id ? 'checked' : ''}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="price-summary card">
+    <view class="price-row">
+      <text class="price-label">基础运费</text>
+      <text class="price-value">¥{{basePrice}}</text>
+    </view>
+    <view class="price-row" wx:if="{{selectedCoupon}}">
+      <text class="price-label">优惠券</text>
+      <text class="price-value text-primary">-¥{{selectedCoupon.value}}</text>
+    </view>
+    <view class="price-row total">
+      <text class="price-label">预估总价</text>
+      <text class="price-value total-price">¥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bottom-price">
+      <text class="price-label">预估:</text>
+      <text class="price-amount">¥{{totalPrice}}</text>
+    </view>
+    <button class="submit-btn" bindtap="submitOrder" disabled="{{!canSubmit}}">
+      {{canSubmit ? '立即下单' : '请完善信息'}}
+    </button>
+  </view>
+</view>

@@ -1,0 +1,225 @@
+.container {
+  padding-bottom: 120rpx;
+}
+
+.poster-card {
+  padding: 40rpx;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 100%);
+}
+
+.poster {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.15);
+}
+
+.poster-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.app-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FF6B35;
+  margin-bottom: 8rpx;
+}
+
+.slogan {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.poster-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+}
+
+.reward-info {
+  flex: 1;
+}
+
+.reward-title {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.reward-amount {
+  display: flex;
+  align-items: baseline;
+}
+
+.currency {
+  font-size: 28rpx;
+  color: #FF6B35;
+}
+
+.amount {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #FF6B35;
+  line-height: 1;
+}
+
+.unit {
+  font-size: 24rpx;
+  color: #FF6B35;
+  margin-left: 8rpx;
+}
+
+.qr-code {
+  margin-left: 40rpx;
+}
+
+.qr-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-icon {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.qr-text {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.poster-footer {
+  border-top: 2rpx dashed #eee;
+  padding-top: 20rpx;
+  text-align: center;
+}
+
+.poster-desc {
+  font-size: 22rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+.share-info {
+  background: #fff;
+  margin: 20rpx;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.info-title {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.invite-code {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FF6B35;
+  letter-spacing: 4rpx;
+}
+
+.copy-btn {
+  font-size: 24rpx;
+  color: #FF6B35;
+  border: 2rpx solid #FF6B35;
+  border-radius: 24rpx;
+  padding: 8rpx 24rpx;
+}
+
+.stats-card {
+  margin: 20rpx;
+}
+
+.stats-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FF6B35;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #f5f5f5;
+}
+
+.share-rules {
+  padding: 20rpx;
+}
+
+.rules-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.rules-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.rule-item {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 8rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.share-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 100%);
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  border: none;
+}

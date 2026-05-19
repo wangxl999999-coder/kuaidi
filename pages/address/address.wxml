@@ -1,0 +1,42 @@
+<view class="container">
+  <view wx:if="{{addressList.length > 0}}" class="address-list">
+    <view wx:for="{{addressList}}" wx:key="id" class="address-item card" bindtap="selectAddress" data-id="{{item.id}}">
+      <view class="address-header">
+        <text class="name">{{item.name}}</text>
+        <text class="phone">{{item.phone}}</text>
+        <text wx:if="{{item.isDefault}}" class="default-tag">默认</text>
+      </view>
+      <view class="address-text">{{item.province}}{{item.city}}{{item.district}}{{item.address}}</view>
+      <view class="address-footer">
+        <view class="default-switch">
+          <switch 
+            checked="{{item.isDefault}}" 
+            color="#FF6B35" 
+            bindchange="setDefault" 
+            data-id="{{item.id}}"
+          />
+          <text class="switch-text">设为默认</text>
+        </view>
+        <view class="address-actions">
+          <view class="action-btn" bindtap="editAddress" data-id="{{item.id}}" catchtap="true">
+            <image class="action-icon" src="/images/icons/edit.png"></image>
+            <text>编辑</text>
+          </view>
+          <view class="action-btn delete" bindtap="deleteAddress" data-id="{{item.id}}" catchtap="true">
+            <image class="action-icon" src="/images/icons/delete.png"></image>
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <image class="empty-icon" src="/images/icons/empty-address.png"></image>
+    <view class="empty-text">暂无收货地址</view>
+  </view>
+
+  <view class="bottom-bar">
+    <button class="add-btn" bindtap="addAddress">新增地址</button>
+  </view>
+</view>

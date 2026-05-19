@@ -1,0 +1,91 @@
+<view class="container">
+  <view wx:if="{{order}}" class="order-detail">
+    <view class="status-card card">
+      <view class="status-icon {{order.status}}">
+        <text wx:if="{{order.status === 'pending'}}">📦</text>
+        <text wx:if="{{order.status === 'shipping'}}">🚚</text>
+        <text wx:if="{{order.status === 'delivered'}}">✅</text>
+      </view>
+      <view class="status-info">
+        <view class="status-text">{{order.statusText}}</view>
+        <view class="status-time">{{order.createTime}}</view>
+      </view>
+    </view>
+
+    <view class="address-card card">
+      <view class="address-item sender">
+        <view class="address-icon">寄</view>
+        <view class="address-info">
+          <view class="address-name">{{order.from.name}} {{order.from.phone}}</view>
+          <view class="address-text">{{order.from.address}}</view>
+        </view>
+      </view>
+      <view class="address-divider"></view>
+      <view class="address-item receiver">
+        <view class="address-icon">收</view>
+        <view class="address-info">
+          <view class="address-name">{{order.to.name}} {{order.to.phone}}</view>
+          <view class="address-text">{{order.to.address}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card card">
+      <view class="info-row">
+        <text class="info-label">快递公司</text>
+        <text class="info-value">{{order.courier}}</text>
+      </view>
+      <view class="info-divider"></view>
+      <view class="info-row">
+        <text class="info-label">快递单号</text>
+        <text class="info-value">{{order.waybillNo || '暂无'}}</text>
+      </view>
+      <view class="info-divider"></view>
+      <view class="info-row">
+        <text class="info-label">物品类型</text>
+        <text class="info-value">{{order.goods}}</text>
+      </view>
+      <view class="info-divider"></view>
+      <view class="info-row">
+        <text class="info-label">物品重量</text>
+        <text class="info-value">{{order.weight}}kg</text>
+      </view>
+    </view>
+
+    <view wx:if="{{order.timeline && order.timeline.length > 0}}" class="timeline-card card">
+      <view class="card-title">物流轨迹</view>
+      <view class="timeline-list">
+        <view wx:for="{{order.timeline}}" wx:key="index" class="timeline-item {{index === 0 ? 'first' : ''}}">
+          <view class="timeline-dot"></view>
+          <view class="timeline-content">
+            <view class="timeline-status">{{item.status}}</view>
+            <view class="timeline-desc">{{item.desc}}</view>
+            <view class="timeline-location">{{item.location}}</view>
+            <view class="timeline-time">{{item.time}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="price-card card">
+      <view class="price-row">
+        <text class="price-label">运费</text>
+        <text class="price-value">¥{{order.price}}</text>
+      </view>
+      <view class="price-row">
+        <text class="price-label">优惠</text>
+        <text class="price-value discount">-¥0</text>
+      </view>
+      <view class="price-row total">
+        <text class="price-label">实付金额</text>
+        <text class="price-value total-value">¥{{order.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <button wx:if="{{order && order.status === 'pending'}}" class="cancel-btn" bindtap="cancelOrder">取消订单</button>
+    <button class="contact-btn" bindtap="contactService">联系客服</button>
+    <button wx:if="{{order && order.status === 'pending'}}" class="pay-btn">立即支付</button>
+  </view>
+</view>

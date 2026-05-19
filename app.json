@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/price/price",
+    "pages/waybill/waybill",
+    "pages/welfare/welfare",
+    "pages/mine/mine",
+    "pages/order/order",
+    "pages/coupon/coupon",
+    "pages/address/address",
+    "pages/addressEdit/addressEdit",
+    "pages/orderDetail/orderDetail",
+    "pages/share/share"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF6B35",
+    "navigationBarTitleText": "快递小哥",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#FF6B35",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "寄快递",
+        "iconPath": "images/tabbar/send.png",
+        "selectedIconPath": "images/tabbar/send-active.png"
+      },
+      {
+        "pagePath": "pages/price/price",
+        "text": "查运费",
+        "iconPath": "images/tabbar/price.png",
+        "selectedIconPath": "images/tabbar/price-active.png"
+      },
+      {
+        "pagePath": "pages/waybill/waybill",
+        "text": "查快递",
+        "iconPath": "images/tabbar/waybill.png",
+        "selectedIconPath": "images/tabbar/waybill-active.png"
+      },
+      {
+        "pagePath": "pages/welfare/welfare",
+        "text": "福利中心",
+        "iconPath": "images/tabbar/welfare.png",
+        "selectedIconPath": "images/tabbar/welfare-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于计算运费"
+    }
+  },
+  "requiredPrivateInfos": ["chooseLocation", "chooseAddress"],
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

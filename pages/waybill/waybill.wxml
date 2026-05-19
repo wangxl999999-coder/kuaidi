@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="search-card card">
+    <view class="search-header">
+      <view class="search-input-wrapper">
+        <image class="search-icon" src="/images/icons/search.png"></image>
+        <input 
+          class="search-input" 
+          placeholder="请输入快递单号" 
+          value="{{waybillNo}}"
+          bindinput="onInput"
+          confirm-type="search"
+          bindconfirm="searchWaybill"
+        />
+        <text wx:if="{{waybillNo}}" class="clear-btn" bindtap="clearInput">×</text>
+      </view>
+      <view class="scan-btn" bindtap="scanCode">
+        <image class="scan-icon" src="/images/icons/scan.png"></image>
+        <text class="scan-text">扫码</text>
+      </view>
+    </view>
+    <button class="search-btn" bindtap="searchWaybill">查询</button>
+  </view>
+
+  <view wx:if="{{waybillInfo}}" class="waybill-result card">
+    <view class="waybill-header">
+      <view class="waybill-info">
+        <view class="courier-name">{{waybillInfo.courier}}</view>
+        <view class="waybill-no">单号：{{waybillInfo.waybillNo}}</view>
+      </view>
+      <view class="waybill-status {{waybillInfo.status}}">
+        <text class="status-text">{{waybillInfo.statusText}}</text>
+      </view>
+    </view>
+    <view class="waybill-divider"></view>
+    <view class="waybill-timeline">
+      <view wx:for="{{waybillInfo.timeline}}" wx:key="index" class="timeline-item {{index === 0 ? 'first' : ''}}">
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <view class="timeline-status">{{item.status}}</view>
+          <view class="timeline-desc">{{item.desc}}</view>
+          <view class="timeline-location">{{item.location}}</view>
+          <view class="timeline-time">{{item.time}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{searchHistory.length > 0}}" class="history-section">
+    <view class="section-header">
+      <view class="section-title">查询记录</view>
+      <view class="clear-history" bindtap="clearHistory">清空</view>
+    </view>
+    <view class="history-list">
+      <view wx:for="{{searchHistory}}" wx:key="id" class="history-item card" bindtap="searchHistoryItem" data-no="{{item.waybillNo}}">
+        <view class="history-left">
+          <view class="history-no">{{item.waybillNo}}</view>
+          <view class="history-time">{{item.searchTime}}</view>
+        </view>
+        <view class="history-right">
+          <view class="history-status">{{item.statusText}}</view>
+          <image class="history-arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!waybillInfo && searchHistory.length === 0}}" class="empty-state">
+    <image class="empty-icon" src="/images/icons/empty-waybill.png"></image>
+    <view class="empty-text">输入快递单号查询物流信息</view>
+  </view>
+</view>

@@ -1,0 +1,300 @@
+.container {
+  padding-bottom: 120rpx;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 100%);
+}
+
+.status-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  margin-right: 24rpx;
+}
+
+.status-info {
+  flex: 1;
+  color: #fff;
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.status-time {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+.address-card {
+  padding: 0;
+}
+
+.address-item {
+  display: flex;
+  padding: 24rpx 30rpx;
+}
+
+.address-icon {
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  background: #FF6B35;
+  color: #fff;
+  font-size: 22rpx;
+  border-radius: 6rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.address-item.receiver .address-icon {
+  background: #07C160;
+}
+
+.address-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.address-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.address-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+.address-divider {
+  height: 1rpx;
+  background: #f5f5f5;
+  margin: 0 30rpx;
+}
+
+.info-card {
+  padding: 0 30rpx;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.info-divider {
+  height: 1rpx;
+  background: #f5f5f5;
+}
+
+.timeline-card {
+  padding: 30rpx;
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+.timeline-list {
+  padding-left: 10rpx;
+}
+
+.timeline-item {
+  display: flex;
+  position: relative;
+  padding-bottom: 30rpx;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #ddd;
+  margin-right: 20rpx;
+  margin-top: 6rpx;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.timeline-item.first .timeline-dot {
+  background: #FF6B35;
+  width: 20rpx;
+  height: 20rpx;
+  margin-top: 4rpx;
+}
+
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  top: 20rpx;
+  left: 7rpx;
+  width: 2rpx;
+  height: calc(100% + 10rpx);
+  background: #eee;
+}
+
+.timeline-item.first .timeline-dot::after {
+  left: 9rpx;
+}
+
+.timeline-item:last-child .timeline-dot::after {
+  display: none;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-status {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 6rpx;
+}
+
+.timeline-item.first .timeline-status {
+  color: #FF6B35;
+}
+
+.timeline-desc {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 4rpx;
+}
+
+.timeline-location {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+
+.timeline-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.price-card {
+  padding: 30rpx;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.price-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.price-value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.price-value.discount {
+  color: #FF6B35;
+}
+
+.price-row.total {
+  margin-top: 10rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+.price-row.total .price-label {
+  font-weight: 500;
+  color: #333;
+}
+
+.total-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FF6B35;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.cancel-btn {
+  width: 160rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  background: #fff;
+  color: #666;
+  border: 2rpx solid #ddd;
+  border-radius: 36rpx;
+  font-size: 26rpx;
+  margin-right: 20rpx;
+  padding: 0;
+}
+
+.contact-btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  background: #fff;
+  color: #FF6B35;
+  border: 2rpx solid #FF6B35;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+  padding: 0;
+}
+
+.pay-btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8F5E 100%);
+  color: #fff;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  border: none;
+  padding: 0;
+}

@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="tabs">
+    <view 
+      wx:for="{{tabs}}" 
+      wx:key="key"
+      class="tab-item {{currentTab === item.key ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-key="{{item.key}}"
+    >
+      {{item.name}}({{item.count}})
+    </view>
+  </view>
+
+  <view wx:if="{{filteredCoupons.length > 0}}" class="coupon-list">
+    <view 
+      wx:for="{{filteredCoupons}}" 
+      wx:key="id" 
+      class="coupon-item {{item.status}}" 
+      bindtap="selectCoupon" 
+      data-id="{{item.id}}"
+    >
+      <view class="coupon-left">
+        <view class="coupon-value">
+          <text class="currency">¥</text>
+          <text class="value">{{item.value}}</text>
+        </view>
+        <view class="coupon-condition">满{{item.minAmount}}可用</view>
+      </view>
+      <view class="coupon-right">
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="coupon-type">{{item.type}}</view>
+        <view class="coupon-expire">有效期至 {{item.expireDate}}</view>
+      </view>
+      <view wx:if="{{item.status === 'used'}}" class="coupon-mask">已使用</view>
+      <view wx:if="{{item.status === 'expired'}}" class="coupon-mask">已过期</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <image class="empty-icon" src="/images/icons/empty-coupon.png"></image>
+    <view class="empty-text">暂无优惠券</view>
+    <button class="empty-btn" bindtap="goToWelfare">去领券</button>
+  </view>
+</view>
